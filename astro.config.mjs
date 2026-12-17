@@ -1,12 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages: the site lives at https://<username>.github.io/<repo-name>/
-// If you rename the repo, change `base` to match.
-// If you use a custom domain or a <username>.github.io repo, set base to '/'.
+// The site lives at https://mohamad-abdelkarim.github.io/ (repo: mohamad-abdelkarim.github.io).
+// If you move it to a custom domain, change `site` to that address and keep base: '/'.
+// If you ever publish from a repo with another name, set base to '/<repo-name>'.
 export default defineConfig({
   site: 'https://mohamad-abdelkarim.github.io',
-  base: '/mohamad-abdelkarim',
+  base: '/',
   trailingSlash: 'ignore',
   vite: {
     // the 3D viewer is large; it only loads on pages that show a 3D model
