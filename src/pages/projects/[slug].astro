@@ -1,0 +1,249 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import TextBlock from '../../components/blocks/TextBlock.astro';
+import ImagesBlock from '../../components/blocks/ImagesBlock.astro';
+import ModelBlock from '../../components/blocks/ModelBlock.astro';
+import VideoBlock from '../../components/blocks/VideoBlock.astro';
+import CompareBlock from '../../components/blocks/CompareBlock.astro';
+import { CATEGORIES, getProjects, pad, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, index: i, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, index, next } = Astro.props;
+const d = project.data;
+const og = await getImage({ src: d.cover, width: 1200, format: 'jpg' });
+---
+
+<Base title={d.title} description={d.intro} image={og.src}>
+  <div class="wrap">
+    <a class="back" href={url('#work')}>← All projects</a>
+
+    <section class="top">
+      <div class="lead">
+        <p class="label">{pad(index + 1)} · {CATEGORIES[d.category]}</p>
+        <h1>{d.title}<span class="dot"></span></h1>
+        <p class="intro">{d.intro}</p>
+      </div>
+      {
+        d.meta.length > 0 && (
+          <dl>
+            {d.meta.map((m) => (
+              <div>
+                <dt class="label">{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </section>
+
+    <figure class="hero">
+      <a href={d.cover.src} data-zoom>
+        <Image
+          src={d.cover}
+          alt={d.coverCaption ? `${d.title} — ${d.coverCaption}` : d.title}
+          widths={[800, 1280, 1920, 2400]}
+          sizes="(max-width: 1440px) 100vw, 1312px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+      {d.coverCaption && <figcaption class="label">{d.coverCaption}</figcaption>}
+    </figure>
+
+    {
+      d.blocks.map((b) => {
+        switch (b.type) {
+          case 'text':
+            return <TextBlock heading={b.heading} body={b.body} list={b.list} />;
+          case 'images':
+            return <ImagesBlock layout={b.layout} images={b.images} title={d.title} />;
+          case 'model':
+            return <ModelBlock heading={b.heading} src={b.src} poster={b.poster} caption={b.caption} title={d.title} />;
+          case 'video':
+            return <VideoBlock heading={b.heading} src={b.src} poster={b.poster} caption={b.caption} title={d.title} />;
+          case 'compare':
+            return (
+              <CompareBlock
+                heading={b.heading}
+                before={b.before}
+                after={b.after}
+                beforeLabel={b.beforeLabel}
+                afterLabel={b.afterLabel}
+                caption={b.caption}
+                title={d.title}
+              />
+            );
+        }
+      })
+    }
+
+    {
+      next && next.id !== project.id && (
+        <a class="next" href={url(`projects/${next.id}/`)}>
+          <div>
+            <p class="label">Next project · {CATEGORIES[next.data.category]}</p>
+            <p class="nt">{next.data.title} →</p>
+          </div>
+          <div class="nimg">
+            <Image src={next.data.cover} alt="" widths={[480, 960]} sizes="460px" class="cover" />
+          </div>
+        </a>
+      )
+    }
+  </div>
+
+  <dialog class="lightbox" aria-label="Picture viewer" data-lightbox>
+    <img alt="" />
+    <button type="button" class="close" aria-label="Close" data-close>×</button>
+  </dialog>
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const img = box?.querySelector('img');
+  document.querySelectorAll<HTMLAnchorElement>('a[data-zoom]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!box || !img) return;
+      e.preventDefault();
+      const shown = a.querySelector('img');
+      img.src = shown?.currentSrc || a.href;
+      img.alt = shown?.alt ?? '';
+      box.showModal();
+    });
+  });
+  box?.addEventListener('click', () => box.close());
+</script>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 6px 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 64px;
+    padding: 20px 0 40px;
+    align-items: flex-end;
+  }
+  .lead {
+    flex: 1.5 1 560px;
+    min-width: 0;
+  }
+  .lead .label {
+    margin: 0 0 14px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(44px, 7vw, 104px);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+  .intro {
+    margin: 24px 0 0;
+    font-size: 20px;
+    line-height: 1.55;
+    color: #2e2c28;
+    max-width: 680px;
+  }
+  dl {
+    flex: 1 1 360px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    font-size: 16px;
+  }
+  dl > div {
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  dd {
+    margin: 4px 0 0;
+  }
+  .hero {
+    margin: 0;
+  }
+  .hero a {
+    display: block;
+    background: var(--tile);
+    cursor: zoom-in;
+  }
+  .hero :global(img) {
+    width: 100%;
+  }
+  .hero figcaption {
+    padding-top: 10px;
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+    border-top: 2px solid var(--ink);
+    margin-top: 96px;
+    padding-top: 40px;
+  }
+  .next > div:first-child {
+    flex: 1 1 320px;
+  }
+  .nt {
+    margin: 8px 0 0;
+    font-family: var(--display);
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .nimg {
+    flex: 0 1 460px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--tile);
+  }
+  .lightbox {
+    max-width: 96vw;
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .lightbox::backdrop {
+    background: rgba(10, 10, 10, 0.92);
+  }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 94vh;
+    width: auto;
+    height: auto;
+    cursor: zoom-out;
+  }
+  .close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import site from '../data/site.json';
+import { url } from '../lib/site';
+const social = site.social.filter((s) => s.url);
+---
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="label light">Contact</p>
+    <a class="big" href={`mailto:${site.email}`}>Let’s build it<span class="dot"></span></a>
+    <div class="row">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+      <span>{site.location}</span>
+      <a href={url(site.cv)} download>Download CV</a>
+      {social.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.label}</a>)}
+    </div>
+    <p class="copy">© {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    margin-top: 96px;
+  }
+  .wrap {
+    padding-top: 88px;
+    padding-bottom: 32px;
+  }
+  .light {
+    color: #b9b5ac;
+    margin: 0;
+  }
+  .big {
+    display: inline-block;
+    margin: 18px 0 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 7vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: var(--paper);
+  }
+  .big:hover {
+    color: var(--accent);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 40px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid #34322e;
+    font-size: 15px;
+    color: #b9b5ac;
+  }
+  .row a:hover {
+    color: var(--paper);
+  }
+  .copy {
+    margin: 32px 0 0;
+    font-size: 13px;
+    color: #8c887f;
+  }
+</style>

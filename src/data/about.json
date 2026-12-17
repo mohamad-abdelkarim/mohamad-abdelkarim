@@ -1,0 +1,48 @@
+{
+  "intro": [
+    "I am an architect and Team Lead 3D Designer based in Riyadh, specializing in exhibitions, events and brand activations. For over five years I have been turning creative ideas into spaces that are not only striking to look at, but fully buildable.",
+    "Today I lead a team of 3D designers at To Vision, delivering 100+ booth and event projects in the last year for clients including the Ministry of Hajj & Umrah, the Saudi Royal Guard and Cluster2 Airports. I create the concepts, review every design, execution plan and print file, and prepare the BOQ for each project, while still designing key projects myself.",
+    "My background in architecture, CNC fabrication and workshop coordination means every design is grounded in real materials, joinery and production logic, from the first sketch to the final installation."
+  ],
+  "stats": [
+    { "value": "5+", "label": "Years of experience" },
+    { "value": "100+", "label": "Projects in the last year" },
+    { "value": "Lead", "label": "3D design team" }
+  ],
+  "whatIDo": [
+    "Concept development & creative direction",
+    "3D design & visualization of booths, stages, pop-ups",
+    "3D animation & motion design",
+    "Execution plans, print-ready files & BOQs",
+    "Team leadership, design review & quality control",
+    "Fabrication detailing & workshop coordination"
+  ],
+  "vision": {
+    "title": "From concept to build. Designed to stand out.",
+    "text": [
+      "I believe a great exhibition space should do more than look good. It should tell the brand's story, invite people in, and be built exactly as it was imagined.",
+      "My goal is to close the gap between the render and the real build: bold, memorable concepts backed by precise execution plans, clean production files and a team that delivers the same standard on every project."
+    ],
+    "approach": "In every project I bridge concept and experience, turning ideas into spaces that feel intuitive, functional and memorable. Precision, storytelling and the visitor's journey guide every decision, while collaboration and continuous learning keep the work moving forward."
+  },
+  "experience": [
+    { "when": "11/2025 – Present", "role": "Team Lead – 3D Designer", "org": "To Vision · Riyadh", "text": "Lead a team of 3D designers on 100+ projects in the last year for clients including the Ministry of Hajj & Umrah, the Saudi Royal Guard and Cluster2 Airports. Create concepts, review the team's work, and prepare execution plans, print files and BOQs." },
+    { "when": "12/2024 – 10/2025", "role": "Exhibition & Event Fabrication Designer", "org": "Hotspot Productions · Riyadh", "text": "Designed booths, pop-ups and activations with full fabrication packages: shop drawings, sections, material specs and CNC files." },
+    { "when": "10/2024 – 12/2024", "role": "Project Coordinator – Exhibitions & Fit-out", "org": "BD Holding · Riyadh", "text": "Coordinated production, installation and finishing; handled suppliers and material approvals." },
+    { "when": "04/2022 – 08/2024", "role": "3D Environment & Asset Artist", "org": "Markaz Studios · Tripoli", "text": "Built precise 3D environments and assets; led a small team of artists." },
+    { "when": "04/2019 – 10/2020", "role": "Product Design & CNC Technician", "org": "LayerLab.LB · Tripoli", "text": "Designed and fabricated parts with CNC machining, laser cutting and 3D printing." }
+  ],
+  "education": [
+    { "title": "Master of Architecture", "where": "Lebanese University · 2021 – 2023" },
+    { "title": "Bachelor of Architecture", "where": "Lebanese University · 2017 – 2021" }
+  ],
+  "skills": [
+    { "title": "Leadership", "items": ["Team leadership & supervision", "Design, execution & print file review", "Mentoring & training", "Workload planning", "Client presentations"] },
+    { "title": "Creative", "items": ["Concept development", "Booth & pop-up design", "Stage & activation design", "Visualization & rendering", "3D animation & motion design"] },
+    { "title": "Technical", "items": ["Execution plans", "BOQs (bills of quantities)", "Print-ready production files", "Shop drawings & material specs", "CNC, laser cutting, 3D printing"] },
+    { "title": "Execution", "items": ["Workshop coordination", "Supplier coordination", "On-site technical support", "Installation quality control"] }
+  ],
+  "software": ["3ds Max", "Blender", "Rhino", "Grasshopper", "AutoCAD", "Revit", "SketchUp", "D5 Render", "V-Ray", "Corona", "Enscape", "Lumion", "Substance Painter", "Photoshop", "Illustrator", "Navisworks", "BIM 360", "MS Project", "Unreal Engine 5"],
+  "certificates": ["Autodesk Revit Architecture Professional", "CoCreators Professional Tutor (Leadership & Mentorship)"],
+  "languages": "Arabic · English · French"
+}

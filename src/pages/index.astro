@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Slider from '../components/Slider.astro';
+import ProjectIndex from '../components/ProjectIndex.astro';
+import site from '../data/site.json';
+import { getProjects } from '../lib/site';
+
+const projects = await getProjects();
+const featured = projects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0));
+---
+
+<Base active="work">
+  <div class="wrap">
+    <section class="hero">
+      <h1>{site.name}<span class="dot"></span></h1>
+      <div class="sub">
+        <p class="role">{site.role}</p>
+        <p class="loc">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 1v4M12 19v4M1 12h4M19 12h4"></path></svg>
+          {site.location}
+        </p>
+      </div>
+    </section>
+
+    {featured.length > 0 && <Slider projects={featured} />}
+
+    <section class="summary" aria-label="About">
+      <p class="tagline">{site.summary.tagline}</p>
+      <p>{site.summary.about}</p>
+      <p>{site.summary.clients}</p>
+    </section>
+
+    <ProjectIndex projects={projects} />
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding: clamp(32px, 5vw, 64px) 0 32px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 8.6vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+  }
+  .sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 32px;
+    margin-top: clamp(20px, 3vw, 40px);
+  }
+  .role {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 36px);
+    letter-spacing: -0.035em;
+  }
+  .loc {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(17px, 1.6vw, 24px);
+    font-weight: 500;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px 40px;
+    padding: 56px 0 64px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .summary p {
+    margin: 0;
+    color: var(--body);
+  }
+  .summary .tagline {
+    white-space: pre-line;
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+</style>

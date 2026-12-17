@@ -1,0 +1,254 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES, pad, url, type CategoryKey } from '../lib/site';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+const cats = Object.entries(CATEGORIES) as [CategoryKey, string][];
+const count = (k: CategoryKey) => projects.filter((p) => p.data.category === k).length;
+---
+
+<section id="work" class="index" data-index>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <h2 class="label ink">Index</h2>
+    <button type="button" data-filter="all" aria-pressed="true">All <sup>{projects.length}</sup></button>
+    {
+      cats.map(([k, label]) => (
+        <button type="button" data-filter={k} aria-pressed="false">
+          {label} <sup>{count(k)}</sup>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="layout">
+    <ol class="rows">
+      {
+        projects.map((p, i) => (
+          <li data-cat={p.data.category}>
+            <a class="row" href={url(`projects/${p.id}/`)} data-i={i}>
+              <span class="no">{pad(i + 1)}</span>
+              <span class="thumb">
+                <Image src={p.data.cover} alt="" widths={[160, 320]} sizes="96px" class="cover" />
+              </span>
+              <span class="name">{p.data.title}</span>
+              <span class="sum">{p.data.summary}</span>
+              <span class="cat">{CATEGORIES[p.data.category]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="preview" aria-hidden="true">
+      <div class="stack">
+        {
+          projects.map((p, i) => (
+            <Image
+              src={p.data.cover}
+              alt=""
+              widths={[600, 900, 1200]}
+              sizes="(max-width: 1440px) 45vw, 650px"
+              class:list={['cover', { show: i === 0 }]}
+              data-p={i}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          ))
+        }
+      </div>
+      <p class="pcap"><span data-ptitle>{projects[0]?.data.title}</span><span data-pno>01</span></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-index]')) {
+    const pics = [...root.querySelectorAll<HTMLElement>('[data-p]')];
+    const titleEl = root.querySelector('[data-ptitle]');
+    const noEl = root.querySelector('[data-pno]');
+    const rows = [...root.querySelectorAll<HTMLAnchorElement>('a[data-i]')];
+    let current = 0;
+    const preview = (i: number) => {
+      if (i === current) return;
+      pics[current]?.classList.remove('show');
+      pics[i]?.classList.add('show');
+      const pic = pics[i] as HTMLImageElement | undefined;
+      if (pic && pic.loading === 'lazy') pic.loading = 'eager';
+      current = i;
+      const row = rows.find((r) => Number(r.dataset.i) === i);
+      if (titleEl && row) titleEl.textContent = row.querySelector('.name')?.textContent ?? '';
+      if (noEl && row) noEl.textContent = row.querySelector('.no')?.textContent ?? '';
+    };
+    for (const r of rows) {
+      const i = Number(r.dataset.i);
+      r.addEventListener('mouseenter', () => preview(i));
+      r.addEventListener('focus', () => preview(i));
+    }
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        const f = b.dataset.filter;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let first: number | null = null;
+        root.querySelectorAll<HTMLElement>('li[data-cat]').forEach((li) => {
+          const on = f === 'all' || li.dataset.cat === f;
+          li.hidden = !on;
+          if (on && first === null) first = Number(li.querySelector<HTMLElement>('a')?.dataset.i);
+        });
+        if (first !== null) preview(first);
+      });
+    }
+  }
+</script>
+
+<style>
+  .index {
+    border-top: 2px solid var(--ink);
+    padding-top: 28px;
+    scroll-margin-top: 24px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 22px;
+    margin-bottom: 24px;
+  }
+  .ink {
+    color: var(--ink);
+    margin: 0 20px 0 0;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .filters button {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] {
+    font-weight: 700;
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .rows {
+    flex: 1.05 1 560px;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1.1fr) 150px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--ink);
+  }
+  .thumb {
+    display: none;
+  }
+  .no,
+  .cat {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .name {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    transition: transform 0.25s ease;
+  }
+  .row:hover .name,
+  .row:focus-visible .name {
+    transform: translateX(6px);
+  }
+  .sum {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--body);
+  }
+  .preview {
+    flex: 1 1 520px;
+    position: sticky;
+    top: 24px;
+  }
+  .stack {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--tile);
+  }
+  .stack :global(img) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .stack :global(img.show) {
+    opacity: 1;
+  }
+  .pcap {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0 0;
+    font-size: 14px;
+  }
+  .pcap span:first-child {
+    font-weight: 600;
+  }
+  .pcap span:last-child {
+    color: var(--muted);
+  }
+  @media (max-width: 1100px) {
+    .preview {
+      display: none;
+    }
+    .row {
+      grid-template-columns: 40px 96px minmax(0, 1fr);
+      grid-template-areas: 'no thumb name' 'no thumb sum' 'no thumb cat';
+      align-items: start;
+      gap: 4px 16px;
+    }
+    .no {
+      grid-area: no;
+    }
+    .thumb {
+      grid-area: thumb;
+      display: block;
+      width: 96px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--tile);
+    }
+    .name {
+      grid-area: name;
+      font-size: 20px;
+    }
+    .sum {
+      grid-area: sum;
+    }
+    .cat {
+      grid-area: cat;
+    }
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../lib/site';
+
+interface Props {
+  active?: 'work' | 'about' | 'lab';
+}
+const { active = 'work' } = Astro.props;
+const links = [
+  { key: 'work', label: 'Work', href: url('#work') },
+  { key: 'about', label: 'About', href: url('about/') },
+  { key: 'lab', label: 'Lab', href: url('lab/') },
+];
+---
+
+<header class="wrap">
+  <div class="bar">
+    <a href={url()} class="logo" aria-label="Mohamad Abdelkarim — home"><Logo height={36} /></a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={active === l.key ? 'page' : undefined}>
+            {active === l.key && <span class="on" aria-hidden="true" />}
+            {l.label}
+          </a>
+        ))
+      }
+      <a href="#contact" class="contact">
+        Contact
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    padding: 6px 0;
+    color: var(--ink);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 18px;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .on {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .contact {
+    margin-left: 10px;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .contact:hover {
+    color: var(--paper);
+    background: var(--accent-text);
+  }
+  @media (max-width: 560px) {
+    nav {
+      font-size: 16px;
+    }
+    nav a {
+      padding: 10px 10px;
+    }
+    .contact {
+      margin-left: 0;
+      padding: 11px 18px;
+    }
+  }
+</style>

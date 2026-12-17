@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  layout?: string;
+  images: { src: ImageMetadata; caption?: string; alt?: string }[];
+  title: string;
+}
+const { layout = '2', images, title } = Astro.props;
+const cols = layout === 'full' ? 1 : Math.min(Math.max(Number(layout) || 2, 1), 4);
+// Rows share one shape: tall pictures stay tall, wide ones stay wide.
+const portrait = images.filter((i) => i.src.height > i.src.width * 1.1).length > images.length / 2;
+const ratio = cols === 1 ? undefined : portrait ? '4 / 5' : '4 / 3';
+const sizes = cols === 1 ? '(max-width: 1440px) 100vw, 1312px' : `(max-width: 700px) 100vw, ${Math.round(100 / cols)}vw`;
+---
+
+<div class="grid" style={`--cols:${cols}`} data-gallery>
+  {
+    images.map((img) => (
+      <figure>
+        <a class="frame" href={img.src.src} style={ratio ? `aspect-ratio:${ratio}` : undefined} data-zoom>
+          <Image
+            src={img.src}
+            alt={img.alt ?? (img.caption ? `${title} — ${img.caption}` : title)}
+            widths={cols === 1 ? [800, 1280, 1920] : [500, 800, 1200]}
+            sizes={sizes}
+            class={ratio ? 'cover' : undefined}
+          />
+        </a>
+        {img.caption && <figcaption class="label">{img.caption}</figcaption>}
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  figure {
+    margin: 0;
+  }
+  .frame {
+    display: block;
+    overflow: hidden;
+    background: var(--tile);
+    cursor: zoom-in;
+  }
+  .frame :global(img) {
+    width: 100%;
+    transition: transform 0.5s ease;
+  }
+  .frame:hover :global(img) {
+    transform: scale(1.02);
+  }
+  figcaption {
+    padding-top: 10px;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

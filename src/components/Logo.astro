@@ -1,0 +1,32 @@
+---
+// The zigzag MA mark with the orange square.
+interface Props {
+  height?: number;
+  ink?: string;
+  square?: string;
+}
+const { height = 36, ink = 'currentColor', square = 'var(--accent)' } = Astro.props;
+const id = `zig-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  viewBox="0 0 166 60"
+  width={Math.round((166 * height) / 60)}
+  height={height}
+  role="img"
+  aria-label="MA"
+  style="display:block;overflow:visible"
+>
+  <defs>
+    <clipPath id={id}><rect x="0" y="0" width="140" height="60"></rect></clipPath>
+  </defs>
+  <polyline
+    clip-path={`url(#${id})`}
+    points="6,72 30,0 50,60 70,0 90,60 110,0 134,72"
+    fill="none"
+    stroke={ink}
+    stroke-width="17"
+    stroke-linejoin="miter"
+    stroke-miterlimit="6"></polyline>
+  <rect x="146" y="44" width="16" height="16" fill={square}></rect>
+</svg>

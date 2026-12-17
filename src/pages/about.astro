@@ -1,0 +1,318 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import about from '../data/about.json';
+import { url } from '../lib/site';
+---
+
+<Base title="About" active="about" description={about.intro[0]}>
+  <div class="wrap">
+    <section class="top">
+      <p class="label">About</p>
+      <h1>Designed with vision.<br />Built with precision<span class="dot"></span></h1>
+    </section>
+
+    <section class="split">
+      <div class="text">
+        {about.intro.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+        <div class="actions">
+          <a class="btn dark" href={url(site.cv)} download>Download CV</a>
+          <a class="btn" href={url(site.portfolio)} target="_blank" rel="noopener">Portfolio PDF</a>
+        </div>
+      </div>
+      <div class="side">
+        <div class="stats">
+          {
+            about.stats.map((s) => (
+              <div>
+                <p class="v">{s.value}</p>
+                <p class="l">{s.label}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="label">What I do</p>
+        <ul class="bullets">{about.whatIDo.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="vision">
+      <h2>{about.vision.title}</h2>
+      <div>
+        {about.vision.text.map((p) => <p>{p}</p>)}
+        <p class="label">My approach</p>
+        <p>{about.vision.approach}</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        {
+          about.experience.map((j) => (
+            <li>
+              <span class="when">{j.when}</span>
+              <div>
+                <p class="role">{j.role}</p>
+                <p class="org">{j.org}</p>
+                <p class="jt">{j.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>Skills &amp; expertise</h2>
+      <div class="skills">
+        {
+          about.skills.map((g) => (
+            <div>
+              <p class="label">{g.title}</p>
+              <ul class="bullets">{g.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="label sw">Software</p>
+      <ul class="chips">{about.software.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <section class="block three">
+      <div>
+        <p class="label">Education</p>
+        {
+          about.education.map((e) => (
+            <p class="ed">
+              <strong>{e.title}</strong>
+              <br />
+              {e.where}
+            </p>
+          ))
+        }
+      </div>
+      <div>
+        <p class="label">Certificates</p>
+        {about.certificates.map((c) => <p class="ed">{c}</p>)}
+      </div>
+      <div>
+        <p class="label">Languages</p>
+        <p class="ed">{about.languages}</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .top {
+    padding: clamp(40px, 6vw, 80px) 0 24px;
+  }
+  .top .label {
+    margin: 0 0 16px;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(40px, 6.4vw, 104px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 80px;
+    padding: 48px 0 72px;
+  }
+  .text {
+    flex: 1.5 1 520px;
+  }
+  .text p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--body);
+  }
+  .text p.lead {
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn {
+    padding: 13px 22px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .btn.dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn.dark:hover {
+    background: var(--accent-text);
+    border-color: var(--accent-text);
+    color: var(--paper);
+  }
+  .side {
+    flex: 1 1 360px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 32px;
+  }
+  .stats > div {
+    padding: 18px 12px 18px 0;
+  }
+  .v {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .l {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .bullets {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .bullets li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 16px;
+  }
+  .bullets li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    flex: none;
+  }
+  .vision {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 80px;
+    padding: 64px 0;
+    border-top: 2px solid var(--ink);
+  }
+  .vision h2 {
+    flex: 1 1 340px;
+  }
+  .vision > div {
+    flex: 1.5 1 480px;
+  }
+  .vision p {
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .vision .label {
+    margin: 28px 0 8px;
+  }
+  .block {
+    padding: 64px 0;
+    border-top: 2px solid var(--ink);
+  }
+  .block h2 {
+    margin-bottom: 24px;
+  }
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .jobs li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 32px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .when {
+    flex: 0 0 200px;
+    font-size: 14px;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+  .jobs li > div {
+    flex: 1 1 420px;
+  }
+  .role {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .org {
+    margin: 2px 0 8px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .jt {
+    margin: 0;
+    max-width: 760px;
+    color: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+  .sw {
+    margin: 48px 0 12px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 15px;
+  }
+  .three {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+  .ed {
+    margin: 10px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import { paragraphs } from '../../lib/site';
+interface Props {
+  heading?: string;
+  body?: string;
+  list?: { title?: string; items: string[] };
+}
+const { heading, body, list } = Astro.props;
+const paras = paragraphs(body);
+---
+
+<section class="text">
+  <h2 class:list={{ empty: !heading }}>{heading}</h2>
+  <div class="body">
+    {paras.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+  </div>
+  {
+    list && (
+      <div class="list">
+        {list.title && <p class="label">{list.title}</p>}
+        <ul>
+          {list.items.map((it) => (
+            <li>{it}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .text {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 64px;
+    padding: 88px 0 48px;
+  }
+  h2 {
+    flex: 1 1 260px;
+    margin: 0;
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  h2.empty {
+    display: block;
+  }
+  .body {
+    flex: 1.6 1 460px;
+    min-width: 0;
+  }
+  .body p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--body);
+  }
+  .body p.lead {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .list {
+    flex: 1 1 280px;
+  }
+  .list .label {
+    margin: 0 0 6px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+    font-size: 16px;
+  }
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    flex: none;
+  }
+  @media (max-width: 700px) {
+    .text {
+      padding-top: 56px;
+    }
+    h2.empty {
+      display: none;
+    }
+  }
+</style>

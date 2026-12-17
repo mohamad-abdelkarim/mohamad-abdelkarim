@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+
+<Base title="Page not found">
+  <div class="wrap">
+    <section>
+      <p class="label">404</p>
+      <h1>This page doesn’t exist<span class="dot"></span></h1>
+      <p><a href={url()}>← Back to the home page</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  section {
+    padding: 96px 0 40px;
+  }
+  h1 {
+    margin: 12px 0 24px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 88px);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+  a {
+    font-weight: 600;
+    border-bottom: 1.5px solid currentColor;
+  }
+</style>
