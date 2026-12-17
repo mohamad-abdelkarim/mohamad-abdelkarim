@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import site from '../data/site.json';
 import { url } from '../lib/site';
 
 interface Props {
@@ -25,7 +26,11 @@ const links = [
           </a>
         ))
       }
-      <a href="#contact" class="contact">
+      <a href={url(site.cv)} class="pill resume" target="_blank" rel="noopener">
+        Resume
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+      </a>
+      <a href="#contact" class="pill contact">
         Contact
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
       </a>
@@ -68,11 +73,22 @@ const links = [
     border-radius: 50%;
     background: var(--accent);
   }
-  .contact {
-    margin-left: 10px;
+  .pill {
     gap: 8px;
     padding: 13px 24px;
     border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .resume {
+    margin-left: 10px;
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .resume:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .contact {
     background: var(--ink);
     color: var(--paper);
   }
@@ -82,14 +98,21 @@ const links = [
   }
   @media (max-width: 560px) {
     nav {
-      font-size: 16px;
+      font-size: 15px;
+      gap: 4px;
     }
     nav a {
-      padding: 10px 10px;
+      padding: 10px 6px;
+      gap: 6px;
     }
-    .contact {
+    .pill {
+      padding: 10px 13px;
+    }
+    .pill svg {
+      display: none;
+    }
+    .resume {
       margin-left: 0;
-      padding: 11px 18px;
     }
   }
 </style>

@@ -13,8 +13,17 @@
   "cv": "Mohamad_Abdelkarim_CV.pdf",
   "portfolio": "Mohamad_Abdelkarim_Portfolio_2026.pdf",
   "social": [
-    { "label": "LinkedIn", "url": "" },
-    { "label": "Behance", "url": "" },
-    { "label": "Instagram", "url": "" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohamad-ak-741615434"
+    },
+    {
+      "label": "Behance",
+      "url": ""
+    },
+    {
+      "label": "Instagram",
+      "url": ""
+    }
   ]
 }

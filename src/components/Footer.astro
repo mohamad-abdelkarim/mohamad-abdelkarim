@@ -1,6 +1,5 @@
 ---
 import site from '../data/site.json';
-import { url } from '../lib/site';
 const social = site.social.filter((s) => s.url);
 ---
 
@@ -12,7 +11,6 @@ const social = site.social.filter((s) => s.url);
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
       <span>{site.location}</span>
-      <a href={url(site.cv)} download>Download CV</a>
       {social.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.label}</a>)}
     </div>
     <p class="copy">© {new Date().getFullYear()} {site.name}</p>
